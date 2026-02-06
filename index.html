@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        #container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        h1 { color: #d63384; font-size: 24px; }
+        .gif-container img { width: 150px; margin-bottom: 20px; }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yesBtn { background-color: #4CAF50; color: white; }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+        .success-message { display: none; }
+        .success-message h1 { color: #d63384; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="main-content">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c7QVD2vA7J071PqC46/giphy.gif" alt="Cute Bear">
+            </div>
+            <h1>የኔ ቫለንታይን ትሆኚያለሽ? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn">አዎ!</button>
+                <button id="noBtn">አይ</button>
+            </div>
+        </div>
+
+        <div id="success" class="success-message">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lH4ADRtAYnGsLe/giphy.gif" alt="Happy">
+            <h1>እንኳን ደስ አለን! 💖 ስለምወድሽ አመሰግናለሁ!</h1>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('main-content');
+        const successContent = document.getElementById('success');
+
+        // "አይ" የሚለውን በተን ስትነካው ወይም አይጥ ስታርፍበት የሚሸሽበት ተግባር
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // "አዎ" ሲጫኑ የሚፈጠር
+        yesBtn.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            successContent.style.display = 'block';
+            noBtn.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
